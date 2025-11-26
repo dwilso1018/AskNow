@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_getzo_asknow.OpenAIUtils</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>OpenAIUtils</name>
+        <sandbox_callable>true</sandbox_callable>
+        <script><![CDATA[var OpenAIUtils = Class.create();
+OpenAIUtils.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+    askChatGPT: function() {
+        gs.info("DTW: Inside the Script Include");
+
+        var enhancer = gs.getProperty('x_getzo_asknow.openai_prompt_enhancer') || '';
+        var prompt = this.getParameter('sysparm_prompt') + enhancer;
+        var apiToken = gs.getProperty('x_getzo_asknow.openaiKey');
+        var table = this.getParameter('sysparm_table');
+        var sysId = this.getParameter('sysparm_sys_id');
+
+        try {
+            var r = new sn_ws.RESTMessageV2('OpenAI Integration', 'Create Agile Story');
+            r.setStringParameterNoEscape('APIToken', apiToken);
+            r.setStringParameterNoEscape('short_description', prompt);
+
+            var response = r.execute();
+            var responseBody = response.getBody();
+            var httpStatus = response.getStatusCode();
+
+            if (httpStatus == '200' || httpStatus == '201') {
+                var result = JSON.parse(responseBody);
+                var content = result.choices[0].message.content;
+
+                // Log raw content for debugging
+                gs.info("DTW Raw GPT Content:\n" + content);
+
+
+                // Parse out sections
+                var titleMatch = content.match(/\*\*User Story: (.*?)\*\*/);
+                var shortDesc = titleMatch ? titleMatch[1].trim() : 'No title found';
+                var description = this.markdownToHtml(this.extractSection(content, 'Detailed Description'));
+                var acceptance = this.markdownToHtml(this.extractSection(content, 'Acceptance Criteria'));
+                var testCases = this.extractSection(content, 'Test Cases');
+
+                // Log parsed values for validation
+                gs.info("DTW Parsed Title: " + shortDesc);
+                gs.info("DTW Parsed Description: " + description);
+                gs.info("DTW Parsed Acceptance Criteria: " + acceptance);
+                gs.info("DTW Parsed Test Cases: " + testCases);
+
+                // Update the record
+                var gr = new GlideRecord(table);
+                if (gr.get(sysId)) {
+                    gr.setValue('short_description', shortDesc);
+
+                    if (gr.isValidField('html_description')) {
+                        gr.setValue('html_description', description);
+                    }
+
+                    if (gr.isValidField('acceptance_criteria')) {
+                        gr.setValue('acceptance_criteria', acceptance);
+                    }
+
+                    if (gr.isValidField('work_notes')) {
+                        gr.work_notes = testCases;
+                    }
+
+                    var updateResult = gr.update();
+                    gs.info("DTW: Story record updated? " + updateResult);
+                }
+
+                return JSON.stringify({
+                    status: 'success',
+                    story_number: gr.getDisplayValue('number') || gr.getUniqueValue(),
+                    short_description: shortDesc,
+                    html_description: description,
+                    acceptance_criteria: acceptance,
+                    test_cases: testCases
+                });
+            } else {
+                return JSON.stringify({
+                    status: 'error',
+                    message: 'Unsuccessful response from ChatGPT. HTTP Status: ' + httpStatus
+                });
+            }
+        } catch (ex) {
+            return JSON.stringify({
+                status: 'error',
+                message: ex.message
+            });
+        }
+    },
+
+    // Helper function for extracting sections
+    extractSection: function(content, sectionTitle) {
+        var regex = new RegExp(
+            '\\*\\*' + sectionTitle + ':\\*\\*\\s*\\n?([\\s\\S]*?)(?=\\n\\*\\*\\w|$)',
+            'g'
+        );
+        var match = regex.exec(content);
+        return match ? match[1].trim() : '';
+    },
+
+    markdownToHtml: function(text) {
+        if (!text) return '';
+
+        // Escape any HTML characters to avoid unintended rendering
+        text = text.replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+
+        // Replace double line breaks with <br><br> for paragraph spacing
+        text = text.replace(/\n{2,}/g, '<br><br>');
+
+        // Replace single line breaks with <br> for new lines
+        text = text.replace(/\n/g, '<br>');
+
+        // Optionally make bold markdown render as bold
+        text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+        return '<div style="font-family: monospace; white-space: pre-wrap;">' + text + '</div>';
+    },
+
+
+    // Helper for bold formatting
+    formatInlineMarkdown: function(text) {
+        return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    },
+
+    type: 'OpenAIUtils'
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2025-06-02 04:41:50</sys_created_on>
+        <sys_id>b80444cbc3b9ea90e5529e8f050131e9</sys_id>
+        <sys_mod_count>22</sys_mod_count>
+        <sys_name>OpenAIUtils</sys_name>
+        <sys_package display_value="AskNow" source="x_getzo_asknow">bfe080cfc379ea90e5529e8f05013186</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="AskNow">bfe080cfc379ea90e5529e8f05013186</sys_scope>
+        <sys_update_name>sys_script_include_b80444cbc3b9ea90e5529e8f050131e9</sys_update_name>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-06-19 15:27:36</sys_updated_on>
+    </sys_script_include>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>b80444cbc3b9ea90e5529e8f050131e9</id>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2025-06-02 04:41:49</sys_created_on>
+        <sys_id>bf94484bc3b9ea90e5529e8f050131c2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-06-02 04:41:49</sys_updated_on>
+        <table>sys_script_include</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>
