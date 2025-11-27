@@ -6,15 +6,15 @@
         <sys_created_by>desmond@getzolutions.com</sys_created_by>
         <sys_created_on>2025-06-02 04:34:21</sys_created_on>
         <sys_id>12e2404bc3b9ea90e5529e8f0501315b</sys_id>
-        <sys_mod_count>1</sys_mod_count>
+        <sys_mod_count>2</sys_mod_count>
         <sys_name>APIToken</sys_name>
         <sys_package display_value="AskNow" source="x_getzo_asknow">bfe080cfc379ea90e5529e8f05013186</sys_package>
         <sys_policy/>
         <sys_scope display_value="AskNow">bfe080cfc379ea90e5529e8f05013186</sys_scope>
         <sys_update_name>sys_rest_message_fn_parameters_12e2404bc3b9ea90e5529e8f0501315b</sys_update_name>
-        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
-        <sys_updated_on>2025-06-06 02:11:26</sys_updated_on>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-11-27 03:59:45</sys_updated_on>
         <type>string</type>
-        <value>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</value>
+        <value/>
     </sys_rest_message_fn_parameters>
 </record_update>

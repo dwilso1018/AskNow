@@ -43,4 +43,5 @@
         <vendor_prefix/>
         <version>1.0.0</version>
     </sys_app>
+    <sys_translated_text action="delete_multiple" query="documentkey=bfe080cfc379ea90e5529e8f05013186"/>
 </record_update>
