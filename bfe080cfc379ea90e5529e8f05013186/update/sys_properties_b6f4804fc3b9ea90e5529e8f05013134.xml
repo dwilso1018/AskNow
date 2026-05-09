@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>Prompt that gets added to the user entered prompt to give better and relevent results </description>
+        <ignore_cache>true</ignore_cache>
+        <is_private>false</is_private>
+        <name>x_getzo_asknow.openai_prompt_enhancer</name>
+        <read_roles/>
+        <suffix>openai_prompt_enhancer</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2025-06-02 04:44:15</sys_created_on>
+        <sys_id>b6f4804fc3b9ea90e5529e8f05013134</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_getzo_asknow.openai_prompt_enhancer</sys_name>
+        <sys_package display_value="AskNow" source="x_getzo_asknow">bfe080cfc379ea90e5529e8f05013186</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AskNow">bfe080cfc379ea90e5529e8f05013186</sys_scope>
+        <sys_update_name>sys_properties_b6f4804fc3b9ea90e5529e8f05013134</sys_update_name>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-06-02 04:44:15</sys_updated_on>
+        <type>string</type>
+        <value>in ServiceNow</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=b6f4804fc3b9ea90e5529e8f05013134"/>
+</record_update>

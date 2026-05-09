@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
+    <sys_ui_page action="INSERT_OR_UPDATE">
+        <category>general</category>
+        <client_script><![CDATA[function getChatGPTHelpText() {
+  var shortDescription = document.getElementById("user_input").value;
+  var tableName = document.getElementById('record_table').value;
+  var recSysId = document.getElementById('record_sys_id').value;
+
+  var ga = new GlideAjax('x_getzo_asknow.OpenAIUtils');
+  ga.addParam('sysparm_name', 'askChatGPT');
+  ga.addParam('sysparm_prompt', shortDescription);
+  ga.addParam('sysparm_table', tableName);
+  ga.addParam('sysparm_sys_id', recSysId);
+
+  ga.getXMLAnswer(function(response) {
+    try {
+      var result = JSON.parse(response);
+      if (result.status === 'success') {
+        var message = "✅ Story updated: " + result.story_number + "\n\n";
+        message += " Short Description:\n" + result.short_description + "\n\n";
+        message += " Detailed Description:\n" + result.html_description + "\n\n";
+        message += "✅ Acceptance Criteria:\n" + result.acceptance_criteria + "\n\n";
+        if (result.test_cases) {
+          message += " Test Cases:\n" + result.test_cases;
+        }
+        document.getElementById("ai_output").value = message;
+      } else {
+        document.getElementById("ai_output").value = "❌ Error: " + result.message;
+      }
+    } catch (e) {
+      document.getElementById("ai_output").value = "⚠️ Failed to parse AI response.";
+    }
+  });
+}
+]]></client_script>
+        <description/>
+        <direct>false</direct>
+        <endpoint>x_getzo_asknow_openAIModal.do</endpoint>
+        <html><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+    <!-- Evaluate the passed prompt from the UI Macro -->
+    <g:evaluate jelly="true" var="jvar_prompt" object="true">
+        var urlString = RP.getReferringURL();
+
+        function getParamValue(url, param){
+        var paramStartIndex = url.indexOf(param + "=");
+        if(paramStartIndex == -1) return "";
+
+        var valueStartIndex = paramStartIndex + param.length + 1;
+        var valueEndIndex = url.indexOf("&amp;", valueStartIndex);
+
+        if(valueEndIndex == -1){
+        return url.substring(valueStartIndex);
+        }
+
+        return url.substring(valueStartIndex, valueEndIndex);
+        }
+
+        var sysparmRecordTarget = getParamValue(urlString, "sysparm_record_target");
+        var sysId = getParamValue(urlString, "sys_id");
+
+        var story = new GlideRecord(sysparmRecordTarget);
+        story.get(sysId);
+        story;
+    </g:evaluate>
+
+    <!-- UI -->
+    <div style="padding: 20px;">
+        <p style="color: red; font-weight: bold;">
+            ⚠️ Powered by OpenAI. Results may need human review.
+        </p>
+
+        <label for="user_input"><b>Give me the description of your story</b></label>
+        <textarea id="user_input" name="user_input" style="width: 100%; height: 80px;">
+${jvar_prompt.getValue('short_description')}
+    </textarea>
+
+        <br /><br />
+        <button onclick="getChatGPTHelpText()" style="background-color: #181826; color: white; float: right;">
+             Generate story
+        </button>
+
+        <input type="hidden" id="record_table" value="${jvar_prompt.getValue('sys_class_name')}" /><br></br>
+        <input type="hidden" id="record_sys_id" value="${jvar_prompt.getValue('sys_id')}" />
+
+
+        <div style="clear: both;"></div>
+        <br />
+
+        <label for="ai_output"><b>AI generated response:</b></label>
+        <textarea id="ai_output" name="ai_output" rows="10" style="width: 100%; overflow-y: scroll; resize: none; background-color: #F4F2F0; color: #000; border: 2px solid black;">
+    </textarea>
+    </div>
+</j:jelly>]]></html>
+        <name>openAIModal</name>
+        <processing_script/>
+        <sys_class_name>sys_ui_page</sys_class_name>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2025-06-02 05:23:27</sys_created_on>
+        <sys_id>2d0ec0cbc3f9ea90e5529e8f050131a8</sys_id>
+        <sys_mod_count>84</sys_mod_count>
+        <sys_name>openAIModal</sys_name>
+        <sys_package display_value="AskNow" source="x_getzo_asknow">bfe080cfc379ea90e5529e8f05013186</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AskNow">bfe080cfc379ea90e5529e8f05013186</sys_scope>
+        <sys_update_name>sys_ui_page_2d0ec0cbc3f9ea90e5529e8f050131a8</sys_update_name>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-06-19 15:49:07</sys_updated_on>
+    </sys_ui_page>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>2d0ec0cbc3f9ea90e5529e8f050131a8</id>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2025-06-02 05:23:27</sys_created_on>
+        <sys_id>e52ec4cbc3f9ea90e5529e8f0501315c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-06-02 05:23:27</sys_updated_on>
+        <table>sys_ui_page</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_macro">
+    <sys_ui_macro action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <category>general</category>
+        <description/>
+        <media_type/>
+        <name>openAI_prompt</name>
+        <scoped_name>x_getzo_asknow_openAI_prompt</scoped_name>
+        <sys_class_name>sys_ui_macro</sys_class_name>
+        <sys_created_by>desmond@getzolutions.com</sys_created_by>
+        <sys_created_on>2025-06-02 05:05:38</sys_created_on>
+        <sys_id>07b9c8c3c3f9ea90e5529e8f05013121</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_name>openAI_prompt</sys_name>
+        <sys_package display_value="AskNow" source="x_getzo_asknow">bfe080cfc379ea90e5529e8f05013186</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AskNow">bfe080cfc379ea90e5529e8f05013186</sys_scope>
+        <sys_update_name>sys_ui_macro_07b9c8c3c3f9ea90e5529e8f05013121</sys_update_name>
+        <sys_updated_by>desmond@getzolutions.com</sys_updated_by>
+        <sys_updated_on>2025-06-04 22:19:23</sys_updated_on>
+        <xml><![CDATA[<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide" xmlns:j2="null" xmlns:g2="null">
+    <script>
+        function openAIStoryPopup() {
+			var dialog = new GlideModal('x_getzo_asknow_openAIModal'); // 
+            dialog.setTitle("AskNow");
+            dialog.render();
+        }
+    </script>
+	<button type="button" class="btn btn-primary" onClick="openAIStoryPopup()">AskNow </button>
+    
+</j:jelly>]]></xml>
+    </sys_ui_macro>
+</record_update>
